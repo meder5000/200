@@ -1,123 +1,109 @@
- Class User {
-constructor(name) {
-if (this.constructor User) (
+ class User {
+  constructor(name) {
+    if (this.constructor === User) {
+      throw new Error("Нельзя создать абстрактный класс User");
+    }
+    this.name = name;
+  }
 
-throw new Error("Нельзя создать абстрактный класс. User");
+  getRole() {
+    throw new Error("Метод getRole() должен быть реализован");
+  }
 
-constructor(name)
-
-C155,nome sane;
-
-Enzow new Error("Meron getRole() должен быть реализован");
-
-getRole() [
-
-throw new Errur("Метод бойстson() должен быть реализован");
-
-doAction(){
-
-// Студент
-
-class Student extends User
-
-#status - "ничего не сдано
-
-getRole() |
-
-гетог "Студент";
-
-daAction(){
-
-if (this.#status "ничего не сдано") гетит "Задание уже отправлено:
-
-this,#status "задание отправлено"; сетети "Студент сдал задание":
-
-getStatus(){
-
-return this.status;
-
-// Преподаватель
-
-class Teacher extends User [
-
-getRole() [
-
-гетити "Преподаватель":
-
+  doAction() {
+    throw new Error("Метод doAction() должен быть реализован");
+  }
 }
 
-doAction(){
+// === Студент ===
+class Student extends User {
+  #status = "Ничего не сдано";
 
-гетити "Преподаватель провероет задания;
+  getRole() {
+    return "Студент";
+  }
 
-// Систина
+  doAction() {
+    if (this.#status !== "Ничего не сдано") {
+      return "Задание уже отправлено";
+    }
+    this.#status = "Задание отправлено";
+    return "Студент сдал задание";
+  }
 
-class EducationSystem (
+  getStatus() {
+    return this.#status;
+  }
+}
 
-#user null;
+// === Преподаватель ===
+class Teacher extends User {
+  getRole() {
+    return "Преподаватель";
+  }
 
-Blog:
+  doAction() {
+    return "Преподаватель проверяет задания";
+  }
+}
 
-createUser(name, role) (
+// === Система ===
+class EducationSystem {
+  #user = null;
+  #log = [];
 
-if (role student") this #user new Student(name);
+  createUser(name, role) {
+    if (role === "student") {
+      this.#user = new Student(name);
+    } else {
+      this.#user = new Teacher(name);
+    }
+    this.#addLog("Создан пользователь: ${name} (${this.#user.getRole()})");
+    return this.#user;
+  }
 
-} else {
+  performAction() {
+    if (!this.#user) {
+      return "Сначала создайте пользователя";
+    }
+    const result = this.#user.doAction();
+    this.#addLog("${this.#user.getRole()}: ${result}");
+    return result;
+  }
 
-this.#user new Teacher(папе);
+  #addLog(text) {
+    const time = new Date().toLocaleTimeString();
+    this.#log.push("[${time}] ${text}");
+  }
 
-this.#addLog("Создан пользователь: $(паве) ($(this.#user.getRole())));
+  getLog() {
+    return this.#log.join(" | ");
+  }
+}
 
-return this #user;
-
-performAction() { if (this.#user) (
-
-F
-
-retum "Сначала создайте пользователя";
-
-const result this.#user-doAction();
-
-this, Paddlog Sithis.wuser.getRole): $(result));
-
-return result;
-
-#addLog(text)
-
-const time new Date().toLocaleTimeString(); this.#log.push([S[time]] $(text));
-
-getLog() {
-
-retorn this.alog.join("");
-
-1
-
-Работа с интерфейсо const system Educationlysten();
+// === Работа с интерфейсом ===
+const system = new EducationSystem();
 
 function createUser() {
+  const name = document.getElementById("name").value;
+  const role = document.getElementById("role").value;
+  const out = document.getElementById("out");
 
-const name document.gettlementById(sane").value; const role document.getElementById('role").value;
+  if (!name) {
+    out.textContent = "Введите имя";
+    return;
+  }
 
-const out document.getElementById("out");
+  const user = system.createUser(name, role);
+  out.textContent = "Пользователь создан: ${user.getRole()}";
+}
 
-if (name)
+function doAction() {
+  document.getElementById("out").textContent =
+    system.performAction();
+}
 
-out.textContent "Введите имя"; return;
-
-1
-
-Const USEF system.createUser(name, role);
-
-out.textContent Пользователь создан: $user.getRole());
-
-function doAction(){
-
-document.getElementById("out"), textContent
-
-system.perforsAction();
-
-Function showLing()
-
-document.getElementById("out").textContent
-
-system.getLog
+function showLog() {
+  document.getElementById("out").textContent =
+    system.getLog();
+}
